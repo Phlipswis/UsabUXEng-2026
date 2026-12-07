@@ -2,10 +2,10 @@
 %  Aufgabe 4 
 % =====================================================================
 \chapter{Iteration}
-\label{chap:aufgabe4}
+\label{chap:iteration}
 
 \section{Produktorientierung}
-\label{sec:a4-orientierung}
+\label{sec:it-orientierung}
 tick.it hat eine Produktorientierung.
 Die zentralen Objekte sind Boards und Karten, die Nutzende direkt bearbeiten, indem sie Karten erstellen, ändern und per Drag \& Drop verschieben.
 Es gibt keine vorgegebene Schrittfolge, und die Nutzenden entscheiden selbst, wann sie welche Karte bearbeiten.
@@ -13,7 +13,7 @@ Die Spalten bilden zwar einen Workflow ab, die Anwendung erzwingt ihn aber nicht
 Eine Prozessorientierung mit festen Abläufen oder Assistenten, die durch einzelne Schritte führen, würde zu einem frei nutzbaren Kanban-Board nicht passen.
 
 \section{Task Flows für die nächste Evaluation}
-\label{sec:a4-taskflows}
+\label{sec:it-taskflows}
 
 Für die nächste Evaluation haben wir drei Task Flows festgelegt.
 Jeder Task Flow gehört zu einem der untergeordneten UX-Ziele (UZ), die in \cref{sec:pt-uux-ziele} beschrieben sind.
@@ -26,57 +26,82 @@ Jeder Task Flow gehört zu einem der untergeordneten UX-Ziele (UZ), die in \cref
     Anschließend nennt sie die dringendste Aufgabe und deren Abgabetermin.
     Unterstützt wird dieser Ablauf durch die Priorität mit Sortierung, die farbigen Deadlines und die getrennten Boards.
   \item[Task Flow 2 (UZ2): Aufgaben erstellen, bearbeiten und verschieben.]
-    Beim Erstellen wählt die Testperson \enquote{Add Card}, gibt Title, Priority und Deadline ein und speichert mit \enquote{Save}.
+    Beim Erstellen wählt die Testperson \enquote{Add Card}, gibt Title, Priority und Deadline ein und speichert mit \enquote{Add Card}.
     Beim Bearbeiten klickt sie eine Karte an, ändert die Felder im Modal \enquote{Edit card} und speichert.
     Beim Verschieben zieht sie eine Karte per Drag \& Drop in eine andere Spalte.
     Unterstützt wird dieser Ablauf durch die Kennzeichnung \enquote{(optional)}, denn nur der Titel ist ein Pflichtfeld.
   \item[Task Flow 3 (UZ3): Gemeinsames Board nachvollziehen.]
-    Die Testperson wählt über \enquote{Change Board} das vorbereitete gemeinsame Board aus und überblickt die Karten.
+    Die Testperson wechselt über \enquote{Change Board} auf das vorbereitete gemeinsame Board und überblickt die Karten.
     Dabei liest sie je Karte die zuständigen Personen als Badges und die Deadline ab.
     Direkt danach bewertet sie die Einfachheit per Single Ease Question (SEQ) von 1 bis 7.
     Unterstützt wird dieser Ablauf durch das gemeinsame Backend, die Responsible persons und die mehreren Boards.
 \end{description}
 
 \section{Umgesetzte Anpassungen}
-\label{sec:a4-anpassungen}
+\label{sec:it-anpassungen}
 
 Die Anpassungen folgen der Priorisierung der Issues im vorherigen Kapitel (\Cref{tab:issues}).
-\Cref{tab:a4-issues} zeigt, welche Issues wie umgesetzt wurden.
+\Cref{tab:it-issues} zeigt, welche Issues wie umgesetzt wurden.
 
 \begin{table}[htbp]
   \centering
   \caption{Umsetzungsstand der priorisierten Issues.}
-  \label{tab:a4-issues}
-  \begin{tabular}{p{2.6cm}p{1cm}p{1.4cm}p{5.2cm}p{2cm}}
+  \label{tab:it-issues}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{@{}
+      >{\raggedright\arraybackslash}p{0.17\textwidth}
+      l
+      l
+      >{\raggedright\arraybackslash}X
+      l
+  @{}}
     \toprule
     Issue & Ziel & Priorität & Umsetzung in tick.it & Status \\
     \midrule
-    I1 Priorisierung & UZ1 & hoch & Priorität High, Normal oder Low je Karte, automatische Sortierung jeder Spalte nach Priorität und Deadline & umgesetzt \\
+    I1 Priorisierung & UZ1 & hoch & Priorität High, Normal oder Low je Karte, automatische Sortierung jeder Spalte nach Priorität und Deadline statt Filter, farbige Deadlines & umgesetzt \\
     I4 Optionale Felder & UZ2 & hoch & Kennzeichnung \enquote{(optional)} bei Description, Deadline und Responsible persons & umgesetzt \\
     I3 Mehrere Boards & UZ1 & mittel & Boards anlegen, umbenennen, löschen und über \enquote{Change Board} wechseln, Boardname im Header & umgesetzt \\
-    I5 Kollaboration & UZ3 & mittel & Gemeinsames Backend im Netzwerk, zuständige Personen als Kürzel-Badges auf jeder Karte & teilweise \\
+    I5 Kollaboration & UZ3 & mittel & Gemeinsames Backend im Netzwerk, zuständige Personen als Kürzel-Badges auf jeder Karte, ohne Einladungen und Unteraufgaben & teilweise \\
     I2 Farbgestaltung & UZ1 & niedrig & Eigene Kategorien und Farben je Karte beziehungsweise Board & zurückgestellt \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
-Wir haben die Issues in der Reihenfolge ihrer Priorität umgesetzt und mit I1 und I4 begonnen. Von der Priorisierung weichen wir nicht ab, jedoch haben wir I5 (Kollaboration) nur teilweise umgesetzt.
-Alle Nutzenden greifen auf ein gemeinsames Backend zu, und Zuständigkeiten sind als Badges sichtbar.
+Wir haben alle hoch priorisierten Issues (I1 und I4) und alle mittel priorisierten Issues (I3 und I5) umgesetzt. Von der Priorisierung weichen wir nicht ab, jedoch haben wir I1 (Priorisierung) anders als geplant und I5 (Kollaboration) nur teilweise umgesetzt.
+
+Bei I1 haben wir statt der geplanten Filter nach Priorität und Zeit eine automatische Sortierung umgesetzt.
+Ein Filter blendet Karten aus und muss von den Nutzenden erst aktiv gesetzt werden, sodass andere Aufgaben leicht aus dem Blick geraten. Das geht gegen unsere Vorstellung von dem Prinzip eines Kanban-Boards, bei dem jede Aufgabe sofort sichtbar sein sollte.
+Durch die Sortierung steht die wichtigste und dringendste Karte jeder Spalte dagegen ohne zusätzlichen Bedienschritt oben.
+Ergänzend zeigen farbige Deadlines, wie dringend eine Karte ist: Abgelaufene Deadlines werden rot, Deadlines am selben oder am nächsten Tag orange dargestellt.
+Beides unterstützt UZ1 direkt, da die Testpersonen die dringendste Aufgabe ohne aufwendige Suche erkennen sollen.
+
+Bei I5 greifen alle Nutzenden auf ein gemeinsames Backend zu, und Zuständigkeiten sind als Badges sichtbar.
 Eine Live-Synchronisation gibt es aber nicht, Änderungen anderer Nutzender erscheinen erst nach einem Neuladen der Seite.
-Für den Umfang des Projekts und die geplanten Tests reicht das aus, da UZ3 das Verständnis von Aufgaben, Zuständigkeiten und Terminen prüft und nicht den Datenabgleich in Echtzeit.
+Außerdem fehlen die geplanten Einladungen und Unteraufgaben.
+Alle Boards sind für jede Person im Netzwerk sichtbar, und die zuständigen Personen werden je Karte statt je Unteraufgabe angegeben.
+Für den Umfang des Projekts und die geplanten Tests reicht das aus, da UZ3 das Verständnis von Aufgaben, Zuständigkeiten und Terminen prüft und nicht den Datenabgleich in Echtzeit, die Rechteverwaltung oder die Gliederung in Unteraufgaben.
+
+I2 (Farbgestaltung) haben wir wegen der niedrigen Priorität zurückgestellt.
+Für die geplanten Tests ist es nicht erforderlich, da die Dringlichkeit bereits über Priorität, Sortierung und farbige Deadlines erkennbar ist.
 
 \section{Umsetzung und Tech-Stack}
-\label{sec:a4-techstack}
+\label{sec:it-techstack}
 Wir entwickeln tick.it als implementierte Anwendung weiter und nutzen in dieser Phase keine Zwischenschritte wie Prototypen oder Skizzen.
 Die Anwendung existiert bereits als lauffähige Web-App, und die Anpassungen sind kleiner Natur, daher iterieren wir direkt im Code.
+Bei der Programmierung haben wir uns von einem KI-Tool unterstützen lassen und den erzeugten Code anschließend geprüft und angepasst.\kihinweis{Claude Opus 5.5}{Unterstützung bei der Codegenerierung für die umgesetzten Anpassungen}{claude2026code}
 Der Tech-Stack bleibt gegenüber der Vorversion unverändert.
-\Cref{tab:a4-stack} gibt einen Überblick.
+\Cref{tab:it-stack} gibt einen Überblick.
 
 \begin{table}[htbp]
   \centering
   \caption{Technischer Überblick über tick.it.}
-  \label{tab:a4-stack}
-  \begin{tabular}{p{2.6cm}p{4.2cm}p{5.4cm}}
+  \label{tab:it-stack}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{@{}
+      >{\raggedright\arraybackslash}p{0.2\textwidth}
+      >{\raggedright\arraybackslash}p{0.3\textwidth}
+      >{\raggedright\arraybackslash}X
+  @{}}
     \toprule
     Layer & Technologie & Details \\
     \midrule
@@ -87,25 +112,30 @@ Der Tech-Stack bleibt gegenüber der Vorversion unverändert.
     State & Zentral im Backend & \texttt{localStorage} nur für Theme und aktives Board \\
     Netzwerk (neu) & Server auf \texttt{0.0.0.0}, CORS offen & Client erkennt die Backend-Adresse automatisch \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
-Für diesen Stack haben wir uns aus mehreren Gründen entschieden. Er ist uns aus der Vorversion bereits vertraut und funktioniert dort gut, ein Wechsel würde also nur Aufwand bringen, ohne wirklich etwas zu verbessern. Außerdem ist er schlank, weil wir weder ein Framework noch eine eigene Datenbank-Installation brauchen. Für unsere Anforderungen reichen CRUD-Operationen über REST völlig aus. Mit TypeScript teilen sich Client und Server dieselben Typen, sodass viele Fehler schon beim Typecheck auffallen. Und weil alle Daten zentral liegen, reicht es, den Server im Netzwerk freizugeben, damit mehrere Personen gemeinsam damit arbeiten können.
+Für diesen Stack haben wir uns aus mehreren Gründen entschieden. Er ist uns aus der Vorversion bereits vertraut und funktioniert dort gut, ein Wechsel würde also nur Aufwand bringen, ohne wirklich etwas zu verbessern. Außerdem ist er schlank, weil wir weder ein Framework noch eine eigene Datenbank-Installation brauchen. Für unsere Anforderungen reichen CRUD-Operationen über REST völlig aus. Mit TypeScript nutzen Client und Server dieselbe Sprache und gleich aufgebaute Typen, sodass viele Fehler schon beim Typecheck auffallen. Und weil alle Daten zentral liegen, reicht es, den Server im Netzwerk freizugeben, damit mehrere Personen gemeinsam damit arbeiten können.
 
 \section{Ergebnis}
-\label{sec:a4-ergebnis}
+\label{sec:it-ergebnis}
 
 Das Ergebnis ist eine überarbeitete Version von tick.it, mit der sich alle drei Task Flows durchführen lassen.
 Pro Task Flow zeigt ein Screenshot den repräsentativen Zustand der Anwendung.
 
-\Cref{fig:taskflow1} zeigt, dass die wichtigste Karte jeder Spalte oben steht und die Dringlichkeit an der Farbe der Deadline erkennbar ist.
+Nach der Umsetzung haben wir jeden der drei Task Flows selbst vollständig durchgespielt.
+Dabei haben wir geprüft, ob sich die in \cref{sec:it-anpassung-uz} beschriebenen Testaufgaben mit der Anwendung und den vorbereiteten Boards durchführen lassen.
+Alle drei Task Flows ließen sich vollständig durchlaufen, die geplanten U/UX-Tests sind damit möglich.
+
+\Cref{fig:taskflow1} zeigt, dass die wichtigste Karte jeder Spalte oben steht und die Priorität als Badge an jeder Karte erkennbar ist.
+Die rote Kennzeichnung abgelaufener Deadlines ist in \cref{fig:taskflow3} in der Spalte \enquote{Done} zu sehen.
 \Cref{fig:taskflow2} zeigt, dass nur der Titel ein Pflichtfeld ist und die übrigen Felder als optional gekennzeichnet sind.
 \Cref{fig:taskflow3} zeigt die Kürzel der verantwortlichen Personen, den Boardnamen im Header und den Button \enquote{Change Board}.
 
 \paragraph{Zugang zur Anwendung.}
 Die deployte Variante auf GitHub Pages ist unter \url{https://phlipswis.github.io/tick-it/} ohne Anmeldung im Browser nutzbar.
 Sie nutzt \texttt{localStorage} statt des Backends mit JSON-Datenbank und bietet daher keine Kollaboration, da jedes Gerät nur seine eigenen Daten sieht.
-Die Vollversion mit Backend liegt im Repository \url{https://github.com/Phlipswis/tick-it-2026}. Für den Netzwerkbetrieb wird zunächst im Verzeichnis \texttt{client/} der Entwicklungsserver im Produktionsmodus gestartet, sodass er von anderen Rechnern im Netzwerk erreichbar ist. Der Client sucht das Backend standardmäßig auf demselben Rechner unter Port 3001, die Adresse lässt sich bei Bedarf über die Datei \texttt{.env.production} anpassen. Anschließend wird im Verzeichnis \texttt{server/} das Backend gestartet. Weitere Details zur Installation und zum Start finden sich im README des Repositorys, insbesondere im Abschnitt „Im Netzwerk starten“.
+Die Vollversion mit Backend liegt im Repository \url{https://github.com/Phlipswis/tick-it-2026}. Für den Netzwerkbetrieb wird zunächst im Verzeichnis \texttt{tick.it/client/} der Entwicklungsserver im Produktionsmodus gestartet, sodass er von anderen Rechnern im Netzwerk erreichbar ist. Der Client sucht das Backend standardmäßig auf dem Rechner, über den die Seite abgerufen wurde, unter Port 3001, die Adresse lässt sich bei Bedarf über die Datei \texttt{.env.production} anpassen. Anschließend wird im Verzeichnis \texttt{tick.it/server/} das Backend ebenfalls im Produktionsmodus gestartet. Weitere Details zur Installation und zum Start finden sich im README des Repositorys, insbesondere im Abschnitt \enquote{Im Netzwerk starten}.
 
 \begin{figure}[htbp]
   \centering
@@ -124,32 +154,37 @@ Die Vollversion mit Backend liegt im Repository \url{https://github.com/Phlipswi
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{board_ansicht_uebersicht_und_taskflow_3.png}
-  \caption{Task Flow 3: Gemeinsames Board mit Zuständigkeiten als Badges an den Karten. \bildquelle{tick-it-page}}
+  \caption{Task Flow 3: Gemeinsames Board \enquote{Beispielprojekt CityLens} mit Zuständigkeiten als Badges an den Karten. \bildquelle{tick-it-page}}
   \label{fig:taskflow3}
 \end{figure}
 
 \section{Anpassung der untergeordneten UX-Ziele und Tests}
-\label{sec:a4-anpassung-uz}
+\label{sec:it-anpassung-uz}
 
 Bei der Vorbereitung der Usability-Tests für die Weiterentwicklung von tick.it haben wir die untergeordneten UX-Ziele (UZ) und die zugehörigen Testaufgaben überprüft.
 Dabei wurde deutlich, dass die ursprünglichen Formulierungen teilweise zu unkonkret waren oder nicht das messen, was sie messen sollten.
-\Cref{tab:a4-uz-anpassungen} fasst die Anpassungen zusammen.
-Angepasst haben wir UZ1 und UZ2, UZ3 bleibt unverändert.
+\Cref{tab:it-uz-anpassungen} fasst die Anpassungen zusammen.
+Angepasst haben wir UZ1 und UZ2, bei UZ3 haben wir lediglich das vorbereitete Board geändert.
 Die einzelnen Änderungen werden danach begründet.
 
 \begin{table}[htbp]
   \centering
   \caption{Übersicht der Anpassungen an den untergeordneten UX-Zielen.}
-  \label{tab:a4-uz-anpassungen}
-  \begin{tabular}{p{1.4cm}p{5.6cm}p{5.6cm}}
+  \label{tab:it-uz-anpassungen}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{@{}
+      l
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X
+  @{}}
     \toprule
     Ziel & Vorher & Nachher \\
     \midrule
     UZ1 & Richtwert von höchstens 30 Sekunden & Richtwert von höchstens 15 Sekunden, Zeitmessung ab dem Moment, in dem die Aufgabe verstanden wurde und das Board geöffnet ist \\
     UZ2 & Drei grundlegende Aufgaben allgemein beschrieben & Kriterium unverändert, Aufgaben mit konkreten Beispielen und Bearbeitungen formuliert \\
-    UZ3 & Gemeinsames, vorbereitetes Board mit drei Aufgaben, Zuständigkeiten und Abgabeterminen & Unverändert, die Testpersonen müssen lediglich auf das Board wechseln \\
+    UZ3 & Gemeinsames, vorbereitetes Board mit drei Aufgaben, Zuständigkeiten und Abgabeterminen & Kriterium unverändert, vorbereitetes Board \enquote{Beispielprojekt CityLens} mit 18 Aufgaben, auf das die Testpersonen wechseln \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 \subsection*{UZ1: Übersichtlichkeit und Priorisierung}
@@ -157,7 +192,7 @@ Die einzelnen Änderungen werden danach begründet.
 Bei UZ1 identifizieren die Testpersonen auf einem vorbereiteten Board mit sechs Aufgaben die dringendste Aufgabe und deren Abgabetermin.
 Wir haben den Richtwert von 30 auf höchstens 15 Sekunden gesenkt.
 Der Grund ist, dass 30 Sekunden für das Überblicken von nur sechs Aufgaben zu großzügig sind.
-Bei einer so überschaubaren Liste sollte die Priorität und der Abgabetermin durch die Sortierung und die farbigen Deadlines nach wenigen Sekunden erkennbar sein.
+Bei einer so überschaubaren Liste sollten die Priorität und der Abgabetermin durch die Sortierung und die farbigen Deadlines nach wenigen Sekunden erkennbar sein.
 Ein Richtwert von 30 Sekunden hätte auch ein Board als erfolgreich gewertet, das die Orientierung nur mäßig unterstützt.
 Das Mindestkriterium von 80\,\% der Testpersonen bleibt unverändert.
 Den Abbruch nach 90 Sekunden verringern wir auf 60 Sekunden.
@@ -168,7 +203,10 @@ So fließt die Lesezeit der Aufgabenstellung nicht in das Ergebnis ein.
 Gemessen wird dadurch ausschließlich die Orientierung auf dem Board und nicht das Leseverständnis der Testperson.
 Das macht die Zeiten zwischen den Testpersonen vergleichbarer.
 
-\subsection*{UZ2: Intuitive Bedienung und leichte Erlernbarkeit}
+Da sich die Farbe der Deadlines nach dem aktuellen Datum richtet, passen wir die Abgabetermine der vorbereiteten Boards vor jedem Testtermin an das Testdatum an.
+So sehen alle Testpersonen dieselben roten und orangen Deadlines.
+
+\subsection*{UZ2: Intuitive Bedienung}
 
 Bei UZ2 bleibt das Ziel unverändert.
 Mindestens 80\,\% der Testpersonen sollen bei der ersten Begegnung mit der überarbeiteten Anwendung alle Aufgaben ohne Hilfestellung korrekt abschließen.
@@ -190,14 +228,17 @@ Der Grund ist, dass offene Aufgaben unterschiedlich interpretiert werden können
 Dann ist nicht klar, wann eine Aufgabe \enquote{korrekt} gelöst ist, und die Auswertung wird beliebig.
 Mit konkreten Vorgaben lässt sich eindeutig entscheiden, ob eine Aufgabe erfolgreich war.
 Außerdem bearbeiten alle Testpersonen dieselben Aufgaben, und die Ergebnisse sind vergleichbar.
+Da diese Aufgaben das Board verändern, setzen wir die Testdaten nach jeder Testperson auf den Ausgangszustand zurück.
 
 \subsection*{UZ3: Nachvollziehbare Zusammenarbeit}
 
 Bei UZ3 steht weiterhin die subjektiv empfundene Einfachheit im Mittelpunkt, die mit der Single Ease Question (SEQ) auf einer siebenstufigen Skala erfasst wird.
 Das Mindestkriterium von mindestens 5 von 7 Punkten bei mindestens 80\,\% der Testpersonen bleibt bestehen.
 
-UZ3 haben wir nicht angepasst.
-Es wird weiterhin ein gemeinsames Board mit drei vorbereiteten Aufgaben verwendet, bei denen Zuständigkeiten und Abgabetermine hinterlegt sind.
+Angepasst haben wir bei UZ3 lediglich das vorbereitete Board.
+Statt eines gemeinsamen Boards mit drei Aufgaben verwenden wir das Board \enquote{Beispielprojekt CityLens} mit 18 Aufgaben, bei denen Zuständigkeiten und Abgabetermine hinterlegt sind (\cref{fig:taskflow3}).
+Bei nur drei Aufgaben lassen sich Zuständigkeiten und Termine auch ohne Unterstützung durch die Anwendung sofort überblicken.
+Ein Board mit mehreren Personen, Spalten und Terminen entspricht eher einer realen Gruppenarbeit und zeigt daher besser, ob die Darstellung der Zuständigkeiten die Orientierung tatsächlich erleichtert.
 Die Testpersonen müssen dafür lediglich über \enquote{Change Board} auf dieses Board wechseln und sich anschließend einen Überblick über die gemeinsame Aufgabenorganisation verschaffen.
 Im Mittelpunkt steht, wie einfach die Testpersonen diese Orientierung empfinden.
 Direkt nach der Testaufgabe bewerten sie auf der SEQ, wie einfach es war, Aufgaben, Verantwortlichkeiten und Abgabetermine im gemeinsamen Board nachzuvollziehen.
@@ -208,8 +249,10 @@ Das bereits vorbereitete Board ist außerdem für alle Testpersonen identisch, u
 % ---------------------------------------------------------------------
 \begin{beitraege}
   Implementierung & Philipp Wisser \\
-  Text \cref{chap:aufgabe4} & Tara Dethlefsen \\
+  Durchspielen der Task Flows & Lara Senger \\
+  Text \cref{chap:iteration} & Tara Dethlefsen \\
   \midrule
   KI/Automatisierung: Claude Sonnet 5.5 zur Überprüfung von Grammatik und Rechtschreibung \parencite{claude2026sonnet} & Tara Dethlefsen \\
-  KI/Automatisierung: Claude Opus 5.5 zur Prüfung und Korrektur der Formvorgaben \parencite{claude2026review3} & Philipp Wisser \\
+  KI/Automatisierung: Claude Opus 5.5 zur Unterstützung bei der Codegenerierung \parencite{claude2026code} & Philipp Wisser \\
+  KI/Automatisierung: Claude Opus 5.5 zur inhaltlichen und technischen Prüfung und Korrektur des Kapitels \parencite{claude2026review4} & Philipp Wisser \\
 \end{beitraege}
