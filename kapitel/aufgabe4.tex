@@ -98,38 +98,35 @@ Für diesen Stack haben wir uns aus mehreren Gründen entschieden. Er ist uns au
 Das Ergebnis ist eine überarbeitete Version von tick.it, mit der sich alle drei Task Flows durchführen lassen.
 Pro Task Flow zeigt ein Screenshot den repräsentativen Zustand der Anwendung.
 
-\begin{figure}[htbp]
-  \centering
-  % \includegraphics[width=0.9\linewidth]{screenshot-taskflow1}
-  \fbox{\parbox[c][4cm][c]{0.9\linewidth}{\centering TODO: Screenshot Testboard UZ1}}
-  \caption{Task Flow 1: Testboard \enquote{Studium WiSe 2026/27} mit sechs Aufgaben, sortiert nach Priorität und Deadline.}
-  \label{fig:a4-tf1}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  % \includegraphics[width=0.9\linewidth]{screenshot-taskflow2}
-  \fbox{\parbox[c][4cm][c]{0.9\linewidth}{\centering TODO: Screenshot Modal zum Erstellen einer Karte}}
-  \caption{Task Flow 2: Modal zum Erstellen einer Karte mit Titel, Priorität, Beschreibung, Deadline und Responsible persons.}
-  \label{fig:a4-tf2}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  % \includegraphics[width=0.9\linewidth]{screenshot-taskflow3}
-  \fbox{\parbox[c][4cm][c]{0.9\linewidth}{\centering TODO: Screenshot gemeinsames Board UZ3}}
-  \caption{Task Flow 3: Gemeinsames Board mit Zuständigkeiten als Badges an den Karten.}
-  \label{fig:a4-tf3}
-\end{figure}
-
-\Cref{fig:a4-tf1} zeigt, dass die wichtigste Karte jeder Spalte oben steht und die Dringlichkeit an der Farbe der Deadline erkennbar ist.
-\Cref{fig:a4-tf2} zeigt, dass nur der Titel ein Pflichtfeld ist und die übrigen Felder als optional gekennzeichnet sind.
-\Cref{fig:a4-tf3} zeigt die Kürzel der verantwortlichen Personen, den Boardnamen im Header und den Button \enquote{Change Board}.
+\Cref{fig:taskflow1} zeigt, dass die wichtigste Karte jeder Spalte oben steht und die Dringlichkeit an der Farbe der Deadline erkennbar ist.
+\Cref{fig:taskflow2} zeigt, dass nur der Titel ein Pflichtfeld ist und die übrigen Felder als optional gekennzeichnet sind.
+\Cref{fig:taskflow3} zeigt die Kürzel der verantwortlichen Personen, den Boardnamen im Header und den Button \enquote{Change Board}.
 
 \paragraph{Zugang zur Anwendung.}
 Die deployte Variante auf GitHub Pages ist unter \url{https://phlipswis.github.io/tick-it/} ohne Anmeldung im Browser nutzbar.
 Sie nutzt \texttt{localStorage} statt des Backends mit JSON-Datenbank und bietet daher keine Kollaboration, da jedes Gerät nur seine eigenen Daten sieht.
 Die Vollversion mit Backend liegt im Repository \url{https://github.com/Phlipswis/tick-it-2026}. Für den Netzwerkbetrieb wird zunächst im Verzeichnis \texttt{client/} der Entwicklungsserver im Produktionsmodus gestartet, sodass er von anderen Rechnern im Netzwerk erreichbar ist. Der Client sucht das Backend standardmäßig auf demselben Rechner unter Port 3001, die Adresse lässt sich bei Bedarf über die Datei \texttt{.env.production} anpassen. Anschließend wird im Verzeichnis \texttt{server/} das Backend gestartet. Weitere Details zur Installation und zum Start finden sich im README des Repositorys, insbesondere im Abschnitt „Im Netzwerk starten“.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{board_ansicht_taskflow1.png}
+  \caption{Task Flow 1: Testboard \enquote{Studium WiSe 2026/27} mit sechs Aufgaben, sortiert nach Priorität und Deadline. \bildquelle{tick-it-page}}
+  \label{fig:taskflow1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{board_ansicht_taskflow2.png}
+  \caption{Task Flow 2: Modal zum Erstellen einer Karte mit Titel, Priorität, Beschreibung, Deadline und Responsible persons. \bildquelle{tick-it-page}}
+  \label{fig:taskflow2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{board_ansicht_uebersicht_und_taskflow_3.png}
+  \caption{Task Flow 3: Gemeinsames Board mit Zuständigkeiten als Badges an den Karten. \bildquelle{tick-it-page}}
+  \label{fig:taskflow3}
+\end{figure}
 
 \section{Anpassung der untergeordneten UX-Ziele und Tests}
 \label{sec:a4-anpassung-uz}
@@ -210,5 +207,9 @@ Das bereits vorbereitete Board ist außerdem für alle Testpersonen identisch, u
 
 % ---------------------------------------------------------------------
 \begin{beitraege}
-??? &  ??? \\
+  Implementierung & Philipp Wisser \\
+  Text \cref{chap:aufgabe4} & Tara Dethlefsen \\
+  \midrule
+  KI/Automatisierung: Claude Sonnet 5.5 zur Überprüfung von Grammatik und Rechtschreibung \parencite{claude2026sonnet} & Tara Dethlefsen \\
+  KI/Automatisierung: Claude Opus 5.5 zur Prüfung und Korrektur der Formvorgaben \parencite{claude2026review3} & Philipp Wisser \\
 \end{beitraege}
